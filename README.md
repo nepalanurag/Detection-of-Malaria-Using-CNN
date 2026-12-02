@@ -2,6 +2,19 @@
 
 This project uses Convolutional Neural Networks (CNN) to automate the detection of malaria parasites in blood smear images. The goal is to assist healthcare professionals in rapid and accurate diagnosis, reducing manual workload and improving detection rates. The repository includes data preprocessing, model training, evaluation, prediction functionalities, visualizations, and a comprehensive project report.
 
+## Results
+
+`my_model` on the NIH malaria cell image set (Rajaraman et al., 2018), n = 27,558 (13,779 parasitized / 13,779 uninfected). Numbers from `web/metrics.json` and `dashboard-data/model_evaluation.json`; reproduce with `cd web && python analyze.py --full`.
+
+| Model | n | Accuracy | F1 | AUC | Sensitivity | Specificity |
+|---|---:|---:|---:|---:|---:|---:|
+| **my_model** | 27,558 | 0.932 | 0.932 | 0.958 | 0.929 | 0.935 |
+| malaria_cnn | 27,558 | 0.593 | 0.709 | 0.780 | 0.992 | 0.195 |
+
+**Read these as an upper bound, not a test-set score.** The repo records no train/test split, so these are full-set metrics: both models were evaluated on the full 27,558 images, with no held-out test set. Held-out performance would be lower. The older `malaria_cnn` also shows why the full table matters: its 0.99 sensitivity comes with 0.20 specificity, so it is near chance overall.
+
+**Citation.** Nalini, N., Nepal, A., Rijal, A., Dhakal, B., Kandel, S. (2024). Detection of Malaria in Blood Cells Using Convolution Neural Network. In: Shetty, N.R., Prasad, N.H., Nalini, N. (eds) Advances in Computing and Information. ERCICA 2023. Lecture Notes in Electrical Engineering, vol 1104. Springer, Singapore. DOI 10.1007/978-981-99-7622-5_19. Published 16 December 2023. Anurag Nepal is corresponding author.
+
 ## Live demo
 
 Try it in your browser: https://malaria-cnn-web.vercel.app/
@@ -59,7 +72,7 @@ The CNN model is designed to classify cell images as malaria-infected or uninfec
 - Dense (fully connected) layers for classification
 - Dropout layers to prevent overfitting
 
-The model is trained using Keras and TensorFlow, with performance evaluated on validation and test sets. Pre-trained models (`malaria_cnn.h5`, `my_model.h5`) are provided for quick inference.
+The model is trained using Keras and TensorFlow, with performance evaluated on the full NIH set (see the caveat in Results: no train/test split is recorded). Pre-trained models (`malaria_cnn.h5`, `my_model.h5`) are provided for quick inference.
 
 ## Features
 
